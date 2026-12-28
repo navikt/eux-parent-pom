@@ -21,15 +21,20 @@
         <kotlin.compiler.jvmTarget>25</kotlin.compiler.jvmTarget>
         <kotlin.logging.version>7.0.13</kotlin.logging.version>
         <kotest.version>6.2.6</kotest.version>
+        <!-- Override Jackson 2 BOM version -->
+        <jackson-2-bom.version>2.23.1</jackson-2-bom.version>
+        <!-- Override Jackson 3 BOM version -->
+        <jackson-bom.version>3.3.1</jackson-bom.version>
         <springdoc.openapi.starter.version>3.3.1</springdoc.openapi.starter.version>
-        <logstash.logback.encoder.version>8.1</logstash.logback.encoder.version>
+        <logback.version>1.6.10</logback.version>
+        <logstash.logback.encoder.version>9.0</logstash.logback.encoder.version>
         <eux.versions.maven.plugin.version>0.0.2</eux.versions.maven.plugin.version>
         <eux.logging.version>1.0.5</eux.logging.version>
         <commons.text.version>1.15.0</commons.text.version>
         <graphql.java.extended.scalars.version>24.0</graphql.java.extended.scalars.version>
         <okhttp3.version>5.5.1</okhttp3.version>
         <snappy.java.version>1.1.10.13</snappy.java.version>
-        <lz4.java.version>1.17.0</lz4.java.version>
+        <lz4.java.version>1.17.1</lz4.java.version>
         <maven-scm-plugin.version>2.2.1</maven-scm-plugin.version>
         <maven-surefire-plugin.version>3.5.6</maven-surefire-plugin.version>
         <maven-failsafe-plugin.version>3.5.6</maven-failsafe-plugin.version>
@@ -64,6 +69,28 @@
 
     <dependencyManagement>
         <dependencies>
+            <!-- 1. Explicitly pin jackson-annotations first, highest priority -->
+            <dependency>
+                <groupId>com.fasterxml.jackson.core</groupId>
+                <artifactId>jackson-annotations</artifactId>
+                <version>2.23</version>
+            </dependency>
+            <!-- 2. Jackson 2 BOM -->
+            <dependency>
+                <groupId>com.fasterxml.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>${jackson-2-bom.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- 3. Jackson 3 BOM -->
+            <dependency>
+                <groupId>tools.jackson</groupId>
+                <artifactId>jackson-bom</artifactId>
+                <version>${jackson-bom.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-dependencies</artifactId>
