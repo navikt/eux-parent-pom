@@ -20,7 +20,7 @@
         <kotlin.code.style>official</kotlin.code.style>
         <kotlin.compiler.jvmTarget>25</kotlin.compiler.jvmTarget>
         <kotlin.logging.version>7.0.13</kotlin.logging.version>
-        <kotest.version>6.2.6</kotest.version>
+        <kotest.version>6.3.0</kotest.version>
         <!-- Override Jackson 2 BOM version -->
         <jackson-2-bom.version>2.23.1</jackson-2-bom.version>
         <!-- Override Jackson 3 BOM version -->
